@@ -960,6 +960,239 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
+
+  /* ── Dismissible flag pill (Screen 2 revision) ── */
+  .flag-pill-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .flag-pill-dismiss {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 10px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .flag-pill-dismiss:hover { border-color: var(--text-secondary); color: var(--text-secondary); }
+
+  /* Dismissed / muted flag state */
+  .line-flagged-dismissed {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.03);
+    border-left: 2px solid var(--border);
+    margin: 1px -14px;
+    padding: 2px 14px 2px 11px;
+    border-radius: 0 3px 3px 0;
+    opacity: 0.55;
+  }
+  .dismissed-icon {
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .dismissed-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+  .undo-link {
+    font-size: 10px;
+    color: var(--accent-blue);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    margin-left: 4px;
+  }
+
+  /* False-positive marked state */
+  .line-flagged-fp {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(139,92,246,0.06);
+    border-left: 2px solid var(--accent-purple);
+    margin: 1px -14px;
+    padding: 2px 14px 2px 11px;
+    border-radius: 0 3px 3px 0;
+    opacity: 0.75;
+  }
+  .fp-icon {
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    background: var(--accent-purple);
+    color: white;
+    font-size: 8px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .fp-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(139,92,246,0.1);
+    border: 1px solid rgba(139,92,246,0.3);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 10px;
+    color: #C4B5FD;
+    margin-top: 6px;
+  }
+
+  /* ── Multi-action tooltip menu (Screen 3 revision) ── */
+  .tooltip-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: 10px;
+    border-top: 1px solid rgba(245,158,11,0.2);
+    padding-top: 8px;
+  }
+  .tooltip-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.12s;
+    border: 1px solid transparent;
+  }
+  .tooltip-action-btn:hover { background: rgba(255,255,255,0.06); }
+  .tooltip-action-btn.primary {
+    background: rgba(59,130,246,0.12);
+    border-color: rgba(59,130,246,0.25);
+    color: #93C5FD;
+    font-weight: 600;
+  }
+  .tooltip-action-btn.primary:hover { background: rgba(59,130,246,0.2); }
+  .tooltip-action-btn.neutral { color: var(--text-secondary); }
+  .tooltip-action-btn.muted { color: var(--text-muted); }
+  .tooltip-action-btn .action-icon {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+  .tooltip-action-btn.primary .action-icon { background: rgba(59,130,246,0.2); }
+  .tooltip-action-btn.neutral .action-icon { background: rgba(255,255,255,0.06); }
+  .tooltip-action-btn.muted .action-icon { background: rgba(255,255,255,0.04); }
+  .tooltip-action-label { flex: 1; }
+  .tooltip-action-sublabel { font-size: 10px; color: var(--text-muted); }
+
+  /* ── Trust scan / streaming state (Screen 1 improvement) ── */
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.75); }
+  }
+  @keyframes scan-slide {
+    0% { width: 0%; }
+    60% { width: 75%; }
+    100% { width: 100%; }
+  }
+  @keyframes blink-cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .scan-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(59,130,246,0.06);
+    border: 1px solid rgba(59,130,246,0.18);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+  }
+  .scan-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    flex-shrink: 0;
+    animation: pulse-dot 1.2s ease-in-out infinite;
+  }
+  .scan-label { flex: 1; }
+  .scan-progress-wrap {
+    width: 80px; height: 3px;
+    background: var(--bg-elevated);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .scan-progress-fill {
+    height: 100%;
+    background: var(--accent-blue);
+    border-radius: 2px;
+    animation: scan-slide 2s ease-out forwards;
+  }
+
+  .streaming-cursor {
+    display: inline-block;
+    width: 7px; height: 12px;
+    background: var(--text-secondary);
+    border-radius: 1px;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: blink-cursor 0.9s step-end infinite;
+  }
+
+  .state-toggle-bar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 0 32px 0;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    width: fit-content;
+  }
+  .state-toggle-btn {
+    padding: 5px 14px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    background: var(--bg-elevated);
+    border: none;
+    font-family: inherit;
+    letter-spacing: 0.3px;
+    transition: all 0.15s;
+  }
+  .state-toggle-btn.active {
+    background: var(--accent-blue);
+    color: white;
+  }
+  .state-toggle-btn:hover:not(.active) { color: var(--text-primary); background: var(--border); }
+
+  .state-view { display: none; }
+  .state-view.visible { display: block; }
 </style>
 </head>
 <body>
@@ -987,6 +1220,12 @@
       </div>
       <div class="proto-tab" data-screen="5" onclick="goTo(5)">
         <span class="tab-num">5</span> Fix Applied / All Clear
+      </div>
+      <div class="proto-tab" data-screen="6" onclick="goTo(6)" style="border-left:1px solid var(--border);margin-left:6px;" title="Alt path: User dismisses the warning from Screen 2">
+        <span class="tab-num" style="background:var(--bg-elevated);color:var(--text-muted);">2b</span> Warning Dismissed
+      </div>
+      <div class="proto-tab" data-screen="7" onclick="goTo(7)" title="Alt path: User marks flag as false positive from Screen 3">
+        <span class="tab-num" style="background:var(--bg-elevated);color:var(--text-muted);">3b</span> False Positive Marked
       </div>
     </div>
     <div class="nav-arrows">
@@ -1090,15 +1329,19 @@
       </div>
     </div>
 
-    <!-- ─────── SCREEN 1: PROMPT INPUT ─────── -->
+    <!-- ─────── SCREEN 1: PROMPT INPUT + TRUST SCAN STATE ─────── -->
     <div class="screen" id="screen-1">
       <div class="screen-title-bar">
         <span class="screen-badge">A1</span>
         <span class="screen-name">Prompt Input</span>
-        <span class="screen-desc">Layer 0 · Pre-interaction baseline · Standard input form</span>
+        <span class="screen-desc">Layer 0 · Two states: (a) Idle input · (b) AI streaming + trust scan in progress</span>
+        <!-- State toggle inline in title bar -->
+        <div class="state-toggle-bar" style="margin-left:auto;margin-right:0;">
+          <button class="state-toggle-btn active" id="btn-state-a" onclick="showState('a')">State A — Idle input</button>
+          <button class="state-toggle-btn" id="btn-state-b" onclick="showState('b')">State B — Scanning…</button>
+        </div>
       </div>
       <div style="display:flex;flex:1;height:calc(100% - 36px - 38px);">
-        <!-- App frame -->
         <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
           <div class="browser-bar">
             <div class="browser-dots"><div class="bdot r"></div><div class="bdot y"></div><div class="bdot g"></div></div>
@@ -1118,75 +1361,120 @@
             <div class="app-sidebar">
               <div class="sidebar-new-btn">+ New Chat</div>
               <div class="sidebar-section-label">Recent</div>
-              <div class="sidebar-item active">
-                <div class="sidebar-item-dot"></div>
-                K-Means implementation
-              </div>
-              <div class="sidebar-item">
-                <div class="sidebar-item-dot"></div>
-                Dijkstra's algorithm
-              </div>
-              <div class="sidebar-item">
-                <div class="sidebar-item-dot"></div>
-                Binary search tree
-              </div>
+              <div class="sidebar-item active"><div class="sidebar-item-dot"></div>K-Means implementation</div>
+              <div class="sidebar-item"><div class="sidebar-item-dot"></div>Dijkstra's algorithm</div>
+              <div class="sidebar-item"><div class="sidebar-item-dot"></div>Binary search tree</div>
               <div class="sidebar-section-label" style="margin-top:8px;">Older</div>
-              <div class="sidebar-item">
-                <div class="sidebar-item-dot"></div>
-                Merge sort debug
-              </div>
+              <div class="sidebar-item"><div class="sidebar-item-dot"></div>Merge sort debug</div>
             </div>
             <div class="chat-main">
               <div class="chat-messages">
-                <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0.5;padding:40px 0;">
-                  <div style="width:40px;height:40px;border-radius:50%;background:var(--bg-elevated);display:flex;align-items:center;justify-content:center;font-size:18px;">🤖</div>
-                  <div style="font-size:13px;color:var(--text-muted);text-align:center;">Start a conversation with the AI coding assistant</div>
+
+                <!-- ══ STATE A: Idle — user composing prompt ══ -->
+                <div class="state-view visible" id="state-a">
+                  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0.5;padding:40px 0;">
+                    <div style="width:40px;height:40px;border-radius:50%;background:var(--bg-elevated);display:flex;align-items:center;justify-content:center;font-size:18px;">🤖</div>
+                    <div style="font-size:13px;color:var(--text-muted);text-align:center;">Start a conversation with the AI coding assistant</div>
+                  </div>
+                  <div class="msg-user highlight-ring">
+                    Implement K-Means clustering in Python without external libraries
+                  </div>
                 </div>
-                <!-- User message being composed -->
-                <div class="msg-user highlight-ring">
-                  Implement K-Means clustering in Python without external libraries
+
+                <!-- ══ STATE B: AI streaming + trust scan running ══ -->
+                <div class="state-view" id="state-b">
+                  <div class="msg-user">
+                    Implement K-Means clustering in Python without external libraries
+                  </div>
+                  <div class="msg-ai">
+                    <div class="msg-ai-header">
+                      <div class="ai-chip"><div class="ai-dot"></div>CodeTrust AI</div>
+                      <div style="font-size:10px;color:var(--accent-blue);margin-left:6px;display:flex;align-items:center;gap:5px;">
+                        <div class="scan-dot" style="width:6px;height:6px;"></div>
+                        Generating response…
+                      </div>
+                    </div>
+                    <div class="msg-ai-bubble">
+                      <!-- Trust scan status bar — the key new element -->
+                      <div class="scan-status-bar">
+                        <div class="scan-dot"></div>
+                        <span class="scan-label">CodeTrust is scanning the output for hallucinations in real time…</span>
+                        <div class="scan-progress-wrap">
+                          <div class="scan-progress-fill"></div>
+                        </div>
+                      </div>
+                      <!-- Partially streamed code, cursor at end -->
+                      <div class="code-block">
+                        <div class="code-lang">python</div>
+                        <div><span class="kw">import</span> <span class="cl">random</span></div>
+                        <div>&nbsp;</div>
+                        <div><span class="kw">def</span> <span class="fn">kmeans</span>(<span class="cl">data</span>, <span class="cl">k</span>, <span class="cl">max_iter</span>=<span class="nm">100</span>):</div>
+                        <div>  <span class="cm"># Initialize centroids</span></div>
+                        <div>  <span class="cl">centroids</span> = <span class="fn">initialize_centroids_randomly</span>(<span class="cl">data</span>, <span class="cl">k</span>)<span class="streaming-cursor"></span></div>
+                      </div>
+                      <div style="font-size:11px;color:var(--text-muted);margin-top:6px;font-style:italic;">Response streaming… results will be verified automatically</div>
+                    </div>
+                  </div>
                 </div>
-              </div>
+
+              </div><!-- /chat-messages -->
+
               <div class="chat-input-area">
-                <div class="chat-input-box">
-                  <div class="chat-input-text">Implement K-Means clustering in Python without external libraries</div>
-                  <div class="send-btn" onclick="goTo(2)" title="Click to send and see AI response">➤</div>
+                <!-- State A: normal send button -->
+                <div id="input-state-a">
+                  <div class="chat-input-box">
+                    <div class="chat-input-text">Implement K-Means clustering in Python without external libraries</div>
+                    <div class="send-btn" onclick="goTo(2)" title="Click to send and see AI response">➤</div>
+                  </div>
+                  <div style="font-size:10px;color:var(--text-muted);margin-top:5px;text-align:center;">Press Enter or click ➤ to send · <span style="color:var(--accent-blue);">CodeTrust verifies AI outputs in real time</span></div>
                 </div>
-                <div style="font-size:10px;color:var(--text-muted);margin-top:5px;text-align:center;">Press Enter or click ➤ to send · CodeTrust verifies AI outputs in real time</div>
+                <!-- State B: input locked while streaming -->
+                <div id="input-state-b" style="display:none;">
+                  <div class="chat-input-box" style="opacity:0.5;pointer-events:none;">
+                    <div class="chat-input-text" style="color:var(--text-muted);">Generating response…</div>
+                    <div class="send-btn" style="background:var(--border);">➤</div>
+                  </div>
+                  <div style="font-size:10px;color:var(--accent-blue);margin-top:5px;text-align:center;display:flex;align-items:center;justify-content:center;gap:5px;">
+                    <div class="scan-dot" style="width:5px;height:5px;display:inline-block;border-radius:50%;background:var(--accent-blue);animation:pulse-dot 1.2s ease-in-out infinite;"></div>
+                    Scanning output for hallucinations — results will appear when complete
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
+
         <!-- Annotation panel -->
         <div class="ann-panel">
           <div class="ann-panel-header">Annotations — Screen A1</div>
           <div class="ann-body">
             <div class="ann-item">
               <span class="ann-tag user">USER ACTION</span>
-              <div class="ann-text">Maya types her task prompt into the input field: <em>"Implement K-Means clustering in Python without external libraries."</em> She presses Enter or clicks the send button.</div>
+              <div class="ann-text"><strong>State A:</strong> Maya types her prompt and clicks Send.<br><strong>State B:</strong> Maya watches the AI stream its response. No action is available while generation is in progress.</div>
             </div>
             <div class="ann-item">
               <span class="ann-tag system">SYSTEM</span>
-              <div class="ann-text">No validation required. Standard text-entry interaction. The system accepts the prompt and begins streaming an AI response.</div>
+              <div class="ann-text"><strong>State A:</strong> Idle — standard input. The footer hint "CodeTrust verifies AI outputs in real time" primes the user to expect trust signals.<br><strong>State B:</strong> A blue scanning bar appears above the streaming code, reading "CodeTrust is scanning the output for hallucinations in real time…" with an animated progress indicator. The send button is locked.</div>
             </div>
             <div class="ann-item">
               <span class="ann-tag pattern">PATTERN</span>
-              <div class="ann-text">N/A — standard input form. This screen establishes the conversational context and is identical across both Flow A (Progressive Disclosure) and Flow B (Trust Dashboard).</div>
+              <div class="ann-text"><strong>System visibility (Nielsen Heuristic 1) + mental model priming.</strong> The scan bar directly addresses Peer 3's feedback: without it, Maya has no idea where the amber badge on Screen A2 comes from. Showing the scan in progress makes the system model legible — she will understand "CodeTrust found something" rather than "the AI flagged itself."</div>
             </div>
             <div class="ann-item">
               <span class="ann-tag ux">TARGET UX</span>
-              <div class="ann-text">Maya feels <strong>comfortable and uninterrupted</strong>. No trust signal is needed here — the system waits until output is generated before any hallucination detection layer activates.</div>
+              <div class="ann-text">Maya feels <strong>aware and calibrated</strong>. She knows a verification process is running in parallel with generation. When the badge appears on Screen A2 it feels like a natural outcome, not a surprise system intrusion.</div>
             </div>
-            <div class="ann-arrow">→ Transition: Send → Screen A2 (AI Response + Passive Badge)</div>
+            <div class="ann-arrow">→ State A: Click Send → State B (scanning)<br>→ State B resolves → Screen A2 (badge appears)</div>
           </div>
         </div>
       </div>
+
       <div class="rubric-bar">
-        <div class="rubric-item"><div class="rubric-label">Fidelity</div><div class="rubric-score high">●●●●○</div></div>
+        <div class="rubric-item"><div class="rubric-label">Fidelity</div><div class="rubric-score high">Two states shown</div></div>
         <div class="rubric-sep"></div>
-        <div class="rubric-item"><div class="rubric-label">Interactivity</div><div class="rubric-score high">Clickable send →</div></div>
+        <div class="rubric-item"><div class="rubric-label">Interactivity</div><div class="rubric-score high">State toggle + clickable send</div></div>
         <div class="rubric-sep"></div>
-        <div class="rubric-item"><div class="rubric-label">Scenario</div><div class="rubric-score high">K-Means / Maya</div></div>
+        <div class="rubric-item"><div class="rubric-label">Peer feedback</div><div class="rubric-score high">Addresses Peer 3 learnability gap</div></div>
         <div class="progress-bar-wrap">
           <div class="progress-dot done"></div>
           <div class="progress-dot active"></div>
@@ -1260,8 +1548,16 @@
                     <div style="font-size:12px;color:var(--text-secondary);margin-top:6px;line-height:1.6;">
                       This implementation uses a helper to randomly select initial centroids, then iterates until convergence. All logic is written from scratch with no external libraries.
                     </div>
-                    <div class="flag-pill" onclick="goTo(3)">
-                      <span>⚠</span> 1 item flagged for verification — hover flagged line or click here
+                    <div class="flag-pill-row">
+                      <div class="flag-pill" onclick="goTo(3)" title="Hover or click to investigate this flag">
+                        <span>⚠</span> 1 item flagged for verification
+                      </div>
+                      <div class="flag-pill-dismiss" onclick="goTo(6)" title="Dismiss this warning without reviewing">
+                        Dismiss ✕
+                      </div>
+                    </div>
+                    <div style="font-size:10px;color:var(--text-muted);margin-top:5px;padding-left:2px;">
+                      Hover the flagged line to learn more · or <span style="color:var(--accent-blue);cursor:pointer;" onclick="goTo(3)">investigate →</span>
                     </div>
                   </div>
                 </div>
@@ -1284,17 +1580,17 @@
             </div>
             <div class="ann-item">
               <span class="ann-tag user">USER ACTION</span>
-              <div class="ann-text">Maya reads the code. She notices the amber highlight on line 4 and the ⚠ pill below: <em>"1 item flagged for verification."</em> No action is required — she can continue reading or engage with the badge.</div>
+              <div class="ann-text">Maya reads the code. She sees the amber highlight and the ⚠ flag pill. She has three options: (1) hover/investigate the flag, (2) dismiss the warning entirely, or (3) continue reading and ignore it for now.</div>
             </div>
             <div class="ann-item">
               <span class="ann-tag pattern">PATTERN</span>
-              <div class="ann-text"><strong>Progressive Disclosure — Layer 1 (Passive Signal).</strong> Minimal footprint; signal appears only where the hallucination occurs. Amber highlight draws attention without blocking the reading flow. No interruption modals or forced pauses.</div>
+              <div class="ann-text"><strong>Progressive Disclosure — Layer 1 (Passive Signal).</strong> Minimal footprint. Critically, the "Dismiss ✕" affordance mirrors spell-check behavior — the user is never forced to act on a flag. False positives and intentional overrides are first-class interactions, not edge cases.</div>
             </div>
             <div class="ann-item">
               <span class="ann-tag ux">TARGET UX</span>
-              <div class="ann-text">Maya feels <strong>alerted but not disrupted</strong>. The warning is visible but she controls whether and when to engage with it. This matches the conditional verification behavior documented in the User Research Report.</div>
+              <div class="ann-text">Maya feels <strong>alerted but in control</strong>. The warning is visible and persistent, but dismissible — matching the conditional verification behavior in the User Research Report. She is never blocked from proceeding.</div>
             </div>
-            <div class="ann-arrow">→ Transition: Hover over ⚠ line → Screen A3 (Tooltip Detail)</div>
+            <div class="ann-arrow">→ Path A: Hover ⚠ line → Screen A3 (Tooltip)<br>→ Path B: Click "Dismiss ✕" → Screen 2b (Warning Dismissed)</div>
           </div>
         </div>
       </div>
@@ -1366,8 +1662,34 @@
                       <div class="tooltip-popup">
                         <strong style="font-size:12px;color:#FDE68A;">⚠ Unverified function</strong><br>
                         <span style="color:var(--text-secondary);"><code style="font-family:monospace;color:#FDE68A;">initialize_centroids_randomly()</code> was generated by the AI and is <strong style="color:#FCA5A5;">not part of Python's standard library</strong>. This function does not exist — calling it will raise a <code style="font-family:monospace;color:#FCA5A5;">NameError</code> at runtime.</span>
-                        <br>
-                        <div class="tooltip-cta" onclick="goTo(4)">Click line for fix and docs →</div>
+                        <div class="tooltip-actions">
+                          <div class="tooltip-action-btn primary" onclick="goTo(4)">
+                            <div class="action-icon">🔧</div>
+                            <div class="tooltip-action-label">View fix and docs</div>
+                            <span style="font-size:10px;color:#60A5FA;">→</span>
+                          </div>
+                          <div class="tooltip-action-btn neutral" onclick="goTo(6)">
+                            <div class="action-icon">✕</div>
+                            <div>
+                              <div class="tooltip-action-label">Dismiss this warning</div>
+                              <div class="tooltip-action-sublabel">I know what I'm doing</div>
+                            </div>
+                          </div>
+                          <div class="tooltip-action-btn neutral" onclick="goTo(7)">
+                            <div class="action-icon">⚑</div>
+                            <div>
+                              <div class="tooltip-action-label">Mark as false positive</div>
+                              <div class="tooltip-action-sublabel">This function is intentional or defined elsewhere</div>
+                            </div>
+                          </div>
+                          <div class="tooltip-action-btn muted" onclick="goTo(4)">
+                            <div class="action-icon">💬</div>
+                            <div>
+                              <div class="tooltip-action-label">Ask AI to explain further</div>
+                              <div class="tooltip-action-sublabel">Get more context about this flag</div>
+                            </div>
+                          </div>
+                        </div>
                       </div>
                       <div>&nbsp;</div>
                       <div>  <span class="kw">for</span> <span class="cl">_</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="cl">max_iter</span>):</div>
@@ -1394,21 +1716,21 @@
           <div class="ann-body">
             <div class="ann-item">
               <span class="ann-tag user">USER ACTION</span>
-              <div class="ann-text">Maya moves her cursor over the ⚠ icon on the amber-highlighted line. A tooltip appears immediately below the flagged line, explaining the function's status.</div>
+              <div class="ann-text">Maya moves her cursor over the ⚠ icon. The tooltip appears with a plain-language explanation and four distinct actions — she is not forced down a single path.</div>
             </div>
             <div class="ann-item">
               <span class="ann-tag system">SYSTEM</span>
-              <div class="ann-text">Tooltip displays: (1) function name, (2) that it is AI-generated and not in any standard library, (3) that it will cause a NameError at runtime. An affordance link reads: <em>"Click line for fix and docs →"</em></div>
+              <div class="ann-text">Tooltip presents: (1) function name + NameError explanation, then four actions: <strong>View fix and docs</strong>, <strong>Dismiss warning</strong>, <strong>Mark as false positive</strong>, <strong>Ask AI to explain further</strong>.</div>
             </div>
             <div class="ann-item">
               <span class="ann-tag pattern">PATTERN</span>
-              <div class="ann-text"><strong>Progressive Disclosure — Layer 2 (Hover Detail).</strong> Medium-depth information revealed by deliberate cursor hover. The tooltip acts as a bridge — it provides enough context to assess risk while offering a clear path to the full remediation layer.</div>
+              <div class="ann-text"><strong>Multi-option contextual menu</strong> — mirrors spell-check UX (accept suggestion / ignore / add to dictionary / learn more). The user's goal may not always be to fix the flag; the design must respect that the AI may be wrong or the user may know better.</div>
             </div>
             <div class="ann-item">
               <span class="ann-tag ux">TARGET UX</span>
-              <div class="ann-text">Maya feels <strong>informed and guided</strong>. She now understands the risk without having to leave the interface. The tooltip's CTA ("Click line for fix") provides a natural next step rather than leaving her to explore.</div>
+              <div class="ann-text">Maya feels <strong>informed and in full control</strong>. The flag is a recommendation, not a mandate. She can accept it, override it, or query it — just as she would with any spell-check suggestion.</div>
             </div>
-            <div class="ann-arrow">→ Transition: Click flagged line → Screen A4 (Side Drawer)</div>
+            <div class="ann-arrow">→ Path A: "View fix and docs" → Screen A4<br>→ Path B: "Dismiss" → Screen 2b<br>→ Path C: "False positive" → Screen 3b<br>→ Path D: "Ask AI" → Screen A4 (chat context)</div>
           </div>
         </div>
       </div>
@@ -1701,28 +2023,264 @@
       </div>
     </div>
 
+  </div><!-- /screen-area — NEW SCREENS BELOW -->
+
+    <!-- ─────── SCREEN 6 (2b): WARNING DISMISSED ─────── -->
+    <div class="screen" id="screen-6">
+      <div class="screen-title-bar">
+        <span class="screen-badge" style="background:#4A5568;">2b</span>
+        <span class="screen-name">Warning Dismissed</span>
+        <span class="screen-desc">Alt path · User chose to ignore the flag · Muted state with undo anchor</span>
+      </div>
+      <div style="display:flex;flex:1;height:calc(100% - 36px - 38px);">
+        <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+          <div class="browser-bar">
+            <div class="browser-dots"><div class="bdot r"></div><div class="bdot y"></div><div class="bdot g"></div></div>
+            <div class="browser-url"><div class="url-lock"></div>codetrust.ai/chat</div>
+          </div>
+          <div class="app-topbar">
+            <div class="app-logo-text">Code<em>Trust</em></div>
+            <div class="app-nav-item active">Chat</div>
+            <div class="app-nav-item">History</div>
+            <div class="app-nav-item">Settings</div>
+            <div class="topbar-right">
+              <div style="font-size:11px;color:var(--text-muted);">Maya K.</div>
+              <div class="topbar-avatar">MK</div>
+            </div>
+          </div>
+          <div class="app-body">
+            <div class="app-sidebar">
+              <div class="sidebar-new-btn">+ New Chat</div>
+              <div class="sidebar-section-label">Recent</div>
+              <div class="sidebar-item active"><div class="sidebar-item-dot"></div>K-Means implementation</div>
+              <div class="sidebar-item"><div class="sidebar-item-dot"></div>Dijkstra's algorithm</div>
+            </div>
+            <div class="chat-main">
+              <div class="chat-messages">
+                <div class="msg-user">Implement K-Means clustering in Python without external libraries</div>
+                <div class="msg-ai">
+                  <div class="msg-ai-header">
+                    <div class="ai-chip"><div class="ai-dot"></div>CodeTrust AI</div>
+                    <div style="font-size:10px;color:var(--text-muted);margin-left:6px;">Trust scan complete · 1 dismissed</div>
+                  </div>
+                  <div class="msg-ai-bubble">
+                    <div style="margin-bottom:8px;font-size:12px;color:var(--text-secondary);">Here's a complete K-Means implementation from scratch:</div>
+                    <div class="code-block">
+                      <div class="code-lang">python</div>
+                      <div><span class="kw">import</span> <span class="cl">random</span></div>
+                      <div>&nbsp;</div>
+                      <div><span class="kw">def</span> <span class="fn">kmeans</span>(<span class="cl">data</span>, <span class="cl">k</span>, <span class="cl">max_iter</span>=<span class="nm">100</span>):</div>
+                      <div>  <span class="cm"># Initialize centroids</span></div>
+                      <!-- Dismissed state: muted amber line, no bright highlight -->
+                      <div class="line-flagged-dismissed">
+                        <div class="dismissed-icon">–</div>
+                        <div><span class="cl">  centroids</span> = <span class="fn">initialize_centroids_randomly</span>(<span class="cl">data</span>, <span class="cl">k</span>)</div>
+                      </div>
+                      <div>&nbsp;</div>
+                      <div>  <span class="kw">for</span> <span class="cl">_</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="cl">max_iter</span>):</div>
+                      <div>    <span class="cl">clusters</span> = {<span class="cl">i</span>: [] <span class="kw">for</span> <span class="cl">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="cl">k</span>)}</div>
+                      <div>    <span class="kw">for</span> <span class="cl">point</span> <span class="kw">in</span> <span class="cl">data</span>:</div>
+                      <div>      <span class="cl">dists</span> = [<span class="fn">euclidean</span>(<span class="cl">point</span>, <span class="cl">c</span>) <span class="kw">for</span> <span class="cl">c</span> <span class="kw">in</span> <span class="cl">centroids</span>]</div>
+                      <div>      <span class="cl">clusters</span>[<span class="fn">dists.index</span>(<span class="fn">min</span>(<span class="cl">dists</span>))].append(<span class="cl">point</span>)</div>
+                      <div>    <span class="cl">centroids</span> = [<span class="fn">mean</span>(<span class="cl">pts</span>) <span class="kw">for</span> <span class="cl">pts</span> <span class="kw">in</span> <span class="cl">clusters</span>.<span class="fn">values</span>()]</div>
+                      <div>  <span class="kw">return</span> <span class="cl">centroids</span>, <span class="cl">clusters</span></div>
+                    </div>
+                    <div style="font-size:12px;color:var(--text-secondary);margin-top:6px;line-height:1.6;">
+                      This implementation uses a helper to randomly select initial centroids, then iterates until convergence.
+                    </div>
+                    <!-- Dismissed pill with undo -->
+                    <div class="dismissed-pill">
+                      <span>– 1 warning dismissed</span>
+                      <span class="undo-link" onclick="goTo(2)">Undo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="chat-input-area">
+                <div class="chat-input-box">
+                  <div class="chat-input-text" style="color:var(--text-muted);">Ask a follow-up or continue…</div>
+                  <div class="send-btn">➤</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ann-panel">
+          <div class="ann-panel-header">Annotations — Screen 2b (Warning Dismissed)</div>
+          <div class="ann-body">
+            <div class="ann-item">
+              <span class="ann-tag user">USER ACTION</span>
+              <div class="ann-text">Maya clicked "Dismiss ✕" on the flag pill (Screen A2) or chose "Dismiss this warning" from the tooltip menu (Screen A3). She has indicated she wants to proceed without reviewing the flag.</div>
+            </div>
+            <div class="ann-item">
+              <span class="ann-tag system">SYSTEM</span>
+              <div class="ann-text">The amber highlight and ⚠ icon are replaced with a muted grey line and a "–" icon at reduced opacity. The flag pill becomes a quiet "1 warning dismissed" chip. An <strong>Undo</strong> link persists so Maya can re-activate the flag at any time. The header status changes from "1 item flagged" to "1 dismissed".</div>
+            </div>
+            <div class="ann-item">
+              <span class="ann-tag pattern">PATTERN</span>
+              <div class="ann-text"><strong>Graceful dismissal + Undo anchor.</strong> Like a spell-check "Ignore" — the flag is removed from the active attention path but never permanently erased. The undo link respects user autonomy while preserving a safety net, directly addressing the professor's feedback that not all flags are correct or relevant to the user's goal.</div>
+            </div>
+            <div class="ann-item">
+              <span class="ann-tag ux">TARGET UX</span>
+              <div class="ann-text">Maya feels <strong>in full control</strong>. The system respected her decision without argument. She can continue working. If she later realizes the flag was correct, "Undo" restores it without friction.</div>
+            </div>
+            <div class="ann-arrow">→ From here: Maya continues working normally<br>→ Undo link → returns to Screen A2 (flag restored)</div>
+          </div>
+        </div>
+      </div>
+      <div class="rubric-bar">
+        <div class="rubric-item"><div class="rubric-label">Path</div><div class="rubric-score mid">Alt — Dismiss from A2 or A3</div></div>
+        <div class="rubric-sep"></div>
+        <div class="rubric-item"><div class="rubric-label">Pattern</div><div class="rubric-score mid">Graceful dismissal + Undo</div></div>
+        <div class="rubric-sep"></div>
+        <div class="rubric-item"><div class="rubric-label">Prof. feedback</div><div class="rubric-score high">Addresses "What if user ignores?"</div></div>
+        <div class="progress-bar-wrap">
+          <div class="progress-dot done"></div>
+          <div class="progress-dot done"></div>
+          <div class="progress-dot" style="background:var(--border);"></div>
+          <div class="progress-dot" style="background:var(--border);"></div>
+          <div class="progress-dot" style="background:var(--border);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────── SCREEN 7 (3b): FALSE POSITIVE MARKED ─────── -->
+    <div class="screen" id="screen-7">
+      <div class="screen-title-bar">
+        <span class="screen-badge" style="background:var(--accent-purple);">3b</span>
+        <span class="screen-name">False Positive Marked</span>
+        <span class="screen-desc">Alt path · User marked flag as intentional · Purple muted state + system acknowledgment</span>
+      </div>
+      <div style="display:flex;flex:1;height:calc(100% - 36px - 38px);">
+        <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+          <div class="browser-bar">
+            <div class="browser-dots"><div class="bdot r"></div><div class="bdot y"></div><div class="bdot g"></div></div>
+            <div class="browser-url"><div class="url-lock"></div>codetrust.ai/chat</div>
+          </div>
+          <div class="app-topbar">
+            <div class="app-logo-text">Code<em>Trust</em></div>
+            <div class="app-nav-item active">Chat</div>
+            <div class="app-nav-item">History</div>
+            <div class="app-nav-item">Settings</div>
+            <div class="topbar-right">
+              <div style="font-size:11px;color:var(--text-muted);">Maya K.</div>
+              <div class="topbar-avatar">MK</div>
+            </div>
+          </div>
+          <div class="app-body">
+            <div class="app-sidebar">
+              <div class="sidebar-new-btn">+ New Chat</div>
+              <div class="sidebar-section-label">Recent</div>
+              <div class="sidebar-item active"><div class="sidebar-item-dot"></div>K-Means implementation</div>
+              <div class="sidebar-item"><div class="sidebar-item-dot"></div>Dijkstra's algorithm</div>
+            </div>
+            <div class="chat-main">
+              <div class="chat-messages">
+                <div class="msg-user">Implement K-Means clustering in Python without external libraries</div>
+                <div class="msg-ai">
+                  <div class="msg-ai-header">
+                    <div class="ai-chip"><div class="ai-dot"></div>CodeTrust AI</div>
+                    <div style="font-size:10px;color:#C4B5FD;margin-left:6px;">1 marked as intentional</div>
+                  </div>
+                  <div class="msg-ai-bubble">
+                    <div style="margin-bottom:8px;font-size:12px;color:var(--text-secondary);">Here's a complete K-Means implementation from scratch:</div>
+                    <div class="code-block">
+                      <div class="code-lang">python</div>
+                      <div><span class="kw">import</span> <span class="cl">random</span></div>
+                      <div>&nbsp;</div>
+                      <div><span class="kw">def</span> <span class="fn">kmeans</span>(<span class="cl">data</span>, <span class="cl">k</span>, <span class="cl">max_iter</span>=<span class="nm">100</span>):</div>
+                      <div>  <span class="cm"># Initialize centroids — user-defined function</span></div>
+                      <!-- False positive state: purple tint, ⚑ icon -->
+                      <div class="line-flagged-fp">
+                        <div class="fp-icon">⚑</div>
+                        <div><span class="cl">  centroids</span> = <span class="fn">initialize_centroids_randomly</span>(<span class="cl">data</span>, <span class="cl">k</span>)</div>
+                      </div>
+                      <div>&nbsp;</div>
+                      <div>  <span class="kw">for</span> <span class="cl">_</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="cl">max_iter</span>):</div>
+                      <div>    <span class="cl">clusters</span> = {<span class="cl">i</span>: [] <span class="kw">for</span> <span class="cl">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="cl">k</span>)}</div>
+                      <div>    <span class="kw">for</span> <span class="cl">point</span> <span class="kw">in</span> <span class="cl">data</span>:</div>
+                      <div>      <span class="cl">dists</span> = [<span class="fn">euclidean</span>(<span class="cl">point</span>, <span class="cl">c</span>) <span class="kw">for</span> <span class="cl">c</span> <span class="kw">in</span> <span class="cl">centroids</span>]</div>
+                      <div>      <span class="cl">clusters</span>[<span class="fn">dists.index</span>(<span class="fn">min</span>(<span class="cl">dists</span>))].append(<span class="cl">point</span>)</div>
+                      <div>    <span class="cl">centroids</span> = [<span class="fn">mean</span>(<span class="cl">pts</span>) <span class="kw">for</span> <span class="cl">pts</span> <span class="kw">in</span> <span class="cl">clusters</span>.<span class="fn">values</span>()]</div>
+                      <div>  <span class="kw">return</span> <span class="cl">centroids</span>, <span class="cl">clusters</span></div>
+                    </div>
+                    <!-- System acknowledgment message -->
+                    <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.25);border-radius:8px;padding:10px 14px;margin-top:8px;font-size:12px;color:#C4B5FD;">
+                      <div style="font-weight:700;margin-bottom:4px;">⚑ Marked as intentional</div>
+                      <div style="font-size:11px;opacity:0.85;line-height:1.6;">CodeTrust will not re-flag <code style="font-family:monospace;color:#DDD6FE;">initialize_centroids_randomly()</code> in this session. If this function is defined elsewhere in your project, you can safely proceed. <span class="undo-link" onclick="goTo(3)" style="color:#A78BFA;">Re-activate flag</span></div>
+                    </div>
+                    <div class="fp-pill">
+                      <span>⚑ 1 marked as false positive</span>
+                      <span class="undo-link" onclick="goTo(3)" style="color:#A78BFA;">Undo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="chat-input-area">
+                <div class="chat-input-box">
+                  <div class="chat-input-text" style="color:var(--text-muted);">Ask a follow-up or continue…</div>
+                  <div class="send-btn">➤</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ann-panel">
+          <div class="ann-panel-header">Annotations — Screen 3b (False Positive)</div>
+          <div class="ann-body">
+            <div class="ann-item">
+              <span class="ann-tag user">USER ACTION</span>
+              <div class="ann-text">Maya selected "Mark as false positive" from the tooltip menu. She is indicating that <code style="font-family:monospace;font-size:10px;color:#FDE68A;">initialize_centroids_randomly()</code> is either defined elsewhere in her project or is an intentional placeholder — not a system error.</div>
+            </div>
+            <div class="ann-item">
+              <span class="ann-tag system">SYSTEM</span>
+              <div class="ann-text">The amber line transitions to a purple-tinted muted state with a ⚑ icon. A system acknowledgment message confirms the flag has been marked and explains what will happen next (no re-flagging in this session). A "Re-activate flag" undo link persists.</div>
+            </div>
+            <div class="ann-item">
+              <span class="ann-tag pattern">PATTERN</span>
+              <div class="ann-text"><strong>False-positive reporting + System acknowledgment.</strong> Mirrors "Add to dictionary" in spell-check — the user teaches the system that this is not an error for them. The system responds by confirming the action rather than silently hiding the flag, preserving transparency.</div>
+            </div>
+            <div class="ann-item">
+              <span class="ann-tag ux">TARGET UX</span>
+              <div class="ann-text">Maya feels <strong>heard and trusted</strong>. The system accepted her correction, acknowledged it explicitly, and explained the consequence — without pushing back or repeating the same warning. Her expertise is respected.</div>
+            </div>
+            <div class="ann-arrow">→ From here: Maya continues working<br>→ "Re-activate flag" → returns to Screen A3<br>→ Directly addresses professor's "what if the alert is wrong?" concern</div>
+          </div>
+        </div>
+      </div>
+      <div class="rubric-bar">
+        <div class="rubric-item"><div class="rubric-label">Path</div><div class="rubric-score mid">Alt — False positive from A3</div></div>
+        <div class="rubric-sep"></div>
+        <div class="rubric-item"><div class="rubric-label">Pattern</div><div class="rubric-score mid">FP reporting + System ack</div></div>
+        <div class="rubric-sep"></div>
+        <div class="rubric-item"><div class="rubric-label">Prof. feedback</div><div class="rubric-score high">Addresses "alert may be incorrect"</div></div>
+        <div class="progress-bar-wrap">
+          <div class="progress-dot done"></div>
+          <div class="progress-dot done"></div>
+          <div class="progress-dot done"></div>
+          <div class="progress-dot" style="background:var(--accent-purple);"></div>
+          <div class="progress-dot" style="background:var(--border);"></div>
+        </div>
+      </div>
+    </div>
+
   </div><!-- /screen-area -->
-</div><!-- /shell -->
 
 <script>
   let current = 0;
-  const total = 6;
+  const total = 8;
 
   function goTo(n) {
-    // deactivate current
     document.getElementById('screen-' + current).classList.remove('active');
     document.querySelectorAll('.proto-tab')[current].classList.remove('active');
-    // mark done
     if (current > 0 && current < n) {
       document.querySelectorAll('.proto-tab')[current].classList.add('done');
     }
-    // activate new
     current = n;
     document.getElementById('screen-' + current).classList.add('active');
     const tabs = document.querySelectorAll('.proto-tab');
     tabs[current].classList.remove('done');
     tabs[current].classList.add('active');
-    // scroll tab into view
     tabs[current].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     updateArrows();
   }
@@ -1733,6 +2291,31 @@
   function updateArrows() {
     document.getElementById('btnPrev').disabled = current === 0;
     document.getElementById('btnNext').disabled = current === total - 1;
+  }
+
+  function showState(s) {
+    // Toggle between State A (idle) and State B (scanning) on Screen 1
+    const stateA = document.getElementById('state-a');
+    const stateB = document.getElementById('state-b');
+    const inputA = document.getElementById('input-state-a');
+    const inputB = document.getElementById('input-state-b');
+    const btnA = document.getElementById('btn-state-a');
+    const btnB = document.getElementById('btn-state-b');
+    if (s === 'a') {
+      stateA.classList.add('visible');
+      stateB.classList.remove('visible');
+      inputA.style.display = 'block';
+      inputB.style.display = 'none';
+      btnA.classList.add('active');
+      btnB.classList.remove('active');
+    } else {
+      stateA.classList.remove('visible');
+      stateB.classList.add('visible');
+      inputA.style.display = 'none';
+      inputB.style.display = 'block';
+      btnA.classList.remove('active');
+      btnB.classList.add('active');
+    }
   }
 
   updateArrows();
